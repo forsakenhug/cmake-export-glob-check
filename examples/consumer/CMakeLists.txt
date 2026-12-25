@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.23)
+project(ExportGlobConsumer NONE)
+set(visits 0)
+find_package(expat CONFIG REQUIRED)
+if(NOT TARGET expat::expat OR NOT visits EQUAL 1)
+  message(FATAL_ERROR "Expected one config visit and imported target; visits=${visits}")
+endif()
+message(STATUS "Verified expat::expat; config visits=${visits}")

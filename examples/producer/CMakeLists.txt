@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.23)
+project(ExportGlobFixture NONE)
+set(EXPORT_BASENAME expat CACHE STRING "Installed export basename")
+add_library(expat INTERFACE)
+install(TARGETS expat EXPORT expat)
+install(EXPORT expat FILE "${EXPORT_BASENAME}.cmake" NAMESPACE expat:: DESTINATION lib/cmake/expat)
+configure_file(expat-config.cmake.in expat-config.cmake @ONLY)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/expat-config.cmake" DESTINATION lib/cmake/expat)
